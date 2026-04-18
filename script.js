@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const lensData = {
         'normal': {
             insight: "Normal Mode follows the WCAG 2.2 POUR principles (Perceivable, Operable, Understandable, Robust). This is how every student should experience your course content.",
-            solution: "Ensure success by using semantic HTML, high contrast, keyboard-accessible buttons, and robust code that works with screen readers."
+            solution: "By default, this page uses semantic HTML and high contrast. For example, the course image includes descriptive Alt Text ('Students in an inclusive learning space...') to ensure screen reader users aren't left behind."
         },
         'low-vision': {
             insight: "Low vision affects millions of students. Standard text can become a blur, making navigation impossible without magnification or screen readers.",
@@ -96,6 +96,13 @@ document.addEventListener('DOMContentLoaded', () => {
     function activateLens(id) {
         appContainer.classList.add(`${id}-active`);
         
+        const solutionHeader = document.getElementById('solution-header');
+        if (id === 'normal' && solutionHeader) {
+            solutionHeader.innerText = "Key Standards:";
+        } else if (solutionHeader) {
+            solutionHeader.innerText = "The Fix:";
+        }
+
         insightText.innerText = lensData[id].insight;
         solutionText.innerText = lensData[id].solution;
         solutionBox.classList.remove('hidden');
