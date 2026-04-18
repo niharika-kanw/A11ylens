@@ -217,6 +217,39 @@ document.addEventListener('DOMContentLoaded', () => {
         fakeCursor.style.top = (e.clientY + jitterY) + 'px';
     }
 
+    // --- Accessibility Inspector (Alt Text Visualization) ---
+    const demoImg = document.querySelector('.demo-img');
+    demoImg.style.cursor = 'help';
+    demoImg.title = 'Double-click to inspect Alt Text';
+
+    demoImg.addEventListener('dblclick', (e) => {
+        const altText = demoImg.getAttribute('alt');
+        showMetadataTooltip(`[ALT TEXT]: "${altText}"`, e.clientX, e.clientY);
+    });
+
+    function showMetadataTooltip(text, x, y) {
+        // Remove existing tooltips
+        document.querySelectorAll('.metadata-tooltip').forEach(t => t.remove());
+
+        const tooltip = document.createElement('div');
+        tooltip.className = 'metadata-tooltip';
+        tooltip.innerHTML = text;
+        
+        // Position intelligently
+        tooltip.style.left = (x + 10) + 'px';
+        tooltip.style.top = (y + 10) + 'px';
+
+        document.body.appendChild(tooltip);
+
+        // Auto-remove after 4 seconds
+        setTimeout(() => {
+            tooltip.style.opacity = '0';
+            tooltip.style.transform = 'translateY(-10px)';
+            tooltip.style.transition = 'all 0.5s ease';
+            setTimeout(() => tooltip.remove(), 500);
+        }, 4000);
+    }
+
     // Initialize with Normal Lens
     activateLens('normal');
 });

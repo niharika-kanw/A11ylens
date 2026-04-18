@@ -457,6 +457,28 @@ button.secondary-action {
     z-index: 1001;
 }
 
+.metadata-tooltip {
+    position: fixed;
+    background: var(--brand-green);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    pointer-events: none;
+    z-index: 10000;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border-left: 4px solid var(--brand-accent);
+    max-width: 300px;
+    line-height: 1.4;
+    animation: tooltipFade 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes tooltipFade {
+    from { opacity: 0; transform: translateY(20px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 /* --- Responsive Helpers --- */
 @media (max-width: 1200px) {
     :root {
