@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A11yLens | Interactive Empathy Engine</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Sidebar Controls -->
+        <aside id="controls">
+            <div class="logo">
+                <span class="logo-icon">👁️</span>
+                <h1>A11y<span>Lens</span></h1>
+            </div>
+            
+            <p class="tagline">Inclusive Design & Digital Equity</p>
+
+            <div class="control-group">
+                <h3>Empathy Lenses</h3>
+                <div class="lens-toggles">
+                    <button class="lens-btn active" id="lens-normal" data-lens="normal">
+                        <span class="btn-icon">✅</span>
+                        <div class="btn-text">
+                            <span class="label">Normal Mode</span>
+                            <span class="desc">Standard view</span>
+                        </div>
+                    </button>
+
+                    <button class="lens-btn" id="lens-vision" data-lens="low-vision">
+                        <span class="btn-icon">🌫️</span>
+                        <div class="btn-text">
+                            <span class="label">Low Vision</span>
+                            <span class="desc">Simulate blur/acuity</span>
+                        </div>
+                    </button>
+                    
+                    <button class="lens-btn" id="lens-dyslexia" data-lens="dyslexia">
+                        <span class="btn-icon">🔤</span>
+                        <div class="btn-text">
+                            <span class="label">Dyslexia</span>
+                            <span class="desc">Moving text effect</span>
+                        </div>
+                    </button>
+
+                    <button class="lens-btn" id="lens-adhd" data-lens="adhd">
+                        <span class="btn-icon">🌀</span>
+                        <div class="btn-text">
+                            <span class="label">ADHD / Focus</span>
+                            <span class="desc">Sensory overload</span>
+                        </div>
+                    </button>
+
+                    <button class="lens-btn" id="lens-tunnel" data-lens="tunnel-vision">
+                        <span class="btn-icon">🔦</span>
+                        <div class="btn-text">
+                            <span class="label">Tunnel Vision</span>
+                            <span class="desc">Peripheral loss</span>
+                        </div>
+                    </button>
+
+                    <button class="lens-btn" id="lens-contrast" data-lens="low-contrast">
+                        <span class="btn-icon">🔅</span>
+                        <div class="btn-text">
+                            <span class="label">Low Contrast</span>
+                            <span class="desc">Faded readability</span>
+                        </div>
+                    </button>
+
+                    <button class="lens-btn" id="lens-motor" data-lens="motor-tremor">
+                        <span class="btn-icon">✋</span>
+                        <div class="btn-text">
+                            <span class="label">Motor Tremor</span>
+                            <span class="desc">Cursor jitter</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="info-card" id="info-panel">
+                <h4>Insights</h4>
+                <p id="insight-text">Select a lens to see how students experience digital barriers and learn how to fix them.</p>
+                <div id="solution-box" class="hidden">
+                    <h5>The Fix:</h5>
+                    <p id="solution-text"></p>
+                </div>
+            </div>
+
+            <footer class="msu-footer">
+                <p>Digital Accessibility & Universal Design</p>
+                <div class="msu-brand">A11yLens Project</div>
+            </footer>
+        </aside>
+
+        <!-- Main Content Area (Mock D2L) -->
+        <main id="simulation-stage">
+            <header class="d2l-header">
+                <div class="d2l-top-bar">
+                    <div class="course-title">WCAG 101: The POUR Standards for Accessibility</div>
+                    <div class="user-profile">AR</div>
+                </div>
+                <nav class="d2l-nav">
+                    <a href="#" class="active">Content</a>
+                    <a href="#">Assignments</a>
+                    <a href="#">Discussions</a>
+                    <a href="#">Grades</a>
+                </nav>
+            </header>
+
+            <div class="content-wrapper" id="page-content">
+                <section class="module-card">
+                    <span class="badge">Week 1</span>
+                    <h2>The POUR Principles of WCAG 2.2</h2>
+                    <p>Web Content Accessibility Guidelines (WCAG) are organized under four main principles, often referred to as <strong>POUR</strong>. These principles ensure that digital content is accessible to all students, regardless of their abilities.</p>
+                    
+                    <div class="media-container">
+                        <img src="hero.png" alt="Students in an inclusive learning space utilizing accessible technology" class="demo-img">
+                        <div class="img-caption">Figure 1: Inclusive design ensures every student can participate in learning.</div>
+                    </div>
+
+                    <div class="data-grid">
+                        <h3>Breakdown of POUR Principles</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Principle</th>
+                                    <th>Definition</th>
+                                    <th>Key Requirement</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Perceivable</strong></td>
+                                    <td>Users must be able to perceive information.</td>
+                                    <td>Alt text, captions, contrast.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Operable</strong></td>
+                                    <td>Users must be able to operate the interface.</td>
+                                    <td>Keyboard navigation, no traps.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Understandable</strong></td>
+                                    <td>Users must understand the information.</td>
+                                    <td>Clear labels, predictable flow.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Robust</strong></td>
+                                    <td>Content must work with assistive tech.</td>
+                                    <td>Clean code, semantic HTML.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="primary-action">Download Syllabus</button>
+                        <button class="secondary-action">Contact Instructor</button>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Motor Simulation Overlay -->
+            <div id="motor-overlay"></div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
