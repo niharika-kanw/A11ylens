@@ -219,13 +219,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Accessibility Inspector (Alt Text Visualization) ---
     const demoImg = document.querySelector('.demo-img');
-    demoImg.style.cursor = 'help';
-    demoImg.title = 'Double-click to inspect Alt Text';
-
-    demoImg.addEventListener('dblclick', (e) => {
-        const altText = demoImg.getAttribute('alt');
-        showMetadataTooltip(`[ALT TEXT]: "${altText}"`, e.clientX, e.clientY);
-    });
+    const showAltBtn = document.getElementById('show-alt-btn');
+    
+    if (showAltBtn) {
+        showAltBtn.addEventListener('click', (e) => {
+            const altText = demoImg.getAttribute('alt');
+            showMetadataTooltip(`[ALT TEXT]: "${altText}"`, e.clientX, e.clientY);
+        });
+    }
 
     function showMetadataTooltip(text, x, y) {
         // Remove existing tooltips
@@ -241,13 +242,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.body.appendChild(tooltip);
 
-        // Auto-remove after 4 seconds
+        // Auto-remove after 5 seconds
         setTimeout(() => {
-            tooltip.style.opacity = '0';
-            tooltip.style.transform = 'translateY(-10px)';
-            tooltip.style.transition = 'all 0.5s ease';
-            setTimeout(() => tooltip.remove(), 500);
-        }, 4000);
+            if (tooltip) {
+                tooltip.style.opacity = '0';
+                tooltip.style.transform = 'translateY(-10px)';
+                tooltip.style.transition = 'all 0.5s ease';
+                setTimeout(() => tooltip.remove(), 500);
+            }
+        }, 5000);
     }
 
     // Initialize with Normal Lens
